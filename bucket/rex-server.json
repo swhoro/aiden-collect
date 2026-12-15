@@ -1,0 +1,41 @@
+{
+    "version": "1.0.1",
+    "description": "Rex server and CLI for persistent terminal sessions",
+    "homepage": "https://www.superlogical.com/rex",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://blob.superlogical.com/download/rex/stable/latest/rex-windows-amd64.zip",
+            "hash": "2111c3e53295ca0877a0a840fbff7c165aa19194f2b17adf3e14bc9aa0869c22"
+        },
+        "arm64": {
+            "url": "https://blob.superlogical.com/download/rex/stable/latest/rex-windows-arm64.zip",
+            "hash": "c197f6d8fce08a86e5475a6162ee328bd646e763cfc0ead58d534464d98f087f"
+        }
+    },
+    "bin": "rex.exe",
+    "notes": [
+        "Run 'rex server install' from an administrator terminal to start Rex at boot, or 'rex server install --user' to start it at sign-in.",
+        "Run 'rex server stop' before updating. If you use the Windows Service, run Scoop from an administrator terminal when uninstalling."
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall' -and (Test-Path -LiteralPath \"$dir\\rex.exe\")) {",
+        "    & \"$dir\\rex.exe\" server stop",
+        "    & \"$dir\\rex.exe\" server uninstall",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://www.superlogical.com/rex/docs/windows/installation",
+        "regex": "windowsDownload:\\{release:\\{version:\"([\\d.]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://blob.superlogical.com/download/rex/stable/latest/rex-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://blob.superlogical.com/download/rex/stable/latest/rex-windows-arm64.zip"
+            }
+        }
+    }
+}
